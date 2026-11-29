@@ -1,7 +1,32 @@
-fn main() {
-    let v = 1024 + 0xff + 0o77 + 0b11111111;
-    println!("value is {}", v);
-    assert!(v == 1597);
+#[allow(unused_variables)]
+//fn main() {
+//    let v = 1024 + 0xff + 0o77 + 0b11111111;
+//    println!("value is {}", v);
+//    assert!(v == 1597);
 
+// println!("Success!");
+// }
+//---------------Multi Type Number addition/operation------------------
+
+// fn main() {
+//     let x: f64 = 1_000.000_1; //This type -->f64 because declared?
+//     let y: f32 = 0.12;
+//     let z = 0.01_f64;
+//
+//     assert_eq!(type_of(&x), "f64".to_string());
+//     println!("Success!");
+// }
+//
+// fn type_of<T>(_: &T) -> String {
+//     format!("{}", std::any::type_name::<T>())
+// }
+
+//-----------Figuring out precisions in operations---------------------
+
+fn main() {
+    // assert!(0.1+0.2==0.3); This would fail since the default is 64 bit float
+    // This would lead to there be a rounding error due to computation
+    // Therefore we can reduce the precision and get this to pass with f32
+    assert!(0.1_f32 + 0.2_f32 == 0.3_f32);
     println!("Success!");
 }
