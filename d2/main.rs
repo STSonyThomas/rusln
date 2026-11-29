@@ -44,7 +44,7 @@ fn main() {
     println!("The sum is {}", sum);
     assert!(sum == -5);
     // GOAL: Print numbers from 97->122
-    for c in 97..123 {
-        println!("{}", c);
+    for c in 'a'..'{' {
+        println!("{}", c as i32);
     }
 }
