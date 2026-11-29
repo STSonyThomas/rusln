@@ -49,21 +49,45 @@
 //     }
 // }
 // Learnt: that traversal of characters in ASCII works normally here
-use std::ops::{Range, RangeInclusive};
-
+//----------------------------------------------------------------------------
+// use std::ops::{Range, RangeInclusive};
+//
+// fn main() {
+//     assert_eq!((1..5), Range { start: 1, end: 5 });
+//     assert_eq!((1..=5), RangeInclusive::new(1, 5));
+//     //In Rust (1..5) is just syntactic sugar what really happens is that a
+//     // struct called Range gets created along which iteration happens;
+//     // Similarly for (1..=5) which is inclusive iteration a struct called
+//     // RangeInclusive is created;
+//
+//     /*
+//      * At this point of the exercise this is introduced to let us know
+//      * that there is syntactic sugar involved in this programming
+//      * We have yet to learn more about functions, classes, enums and structs;
+//      */
+//
+//     println!("Success!");
+// }
+//----------------------------------------------------------------------------
 fn main() {
-    assert_eq!((1..5), Range { start: 1, end: 5 });
-    assert_eq!((1..=5), RangeInclusive::new(1, 5));
-    //In Rust (1..5) is just syntactic sugar what really happens is that a
-    // struct called Range gets created along which iteration happens;
-    // Similarly for (1..=5) which is inclusive iteration a struct called
-    // RangeInclusive is created;
-
-    /*
-     * At this point of the exercise this is introduced to let us know
-     * that there is syntactic sugar involved in this programming
-     * We have yet to learn more about functions, classes, enums and structs;
-     */
-
+    assert!(1u32 + 2 == 3);
+    assert!(1i32 - 2 == -1_i32);
+    assert!(1i8 - 2i8 == -1_i8);
+    assert!(3 * 50 == 150);
+    assert!(9.6_f32 / 3.2 == 3.0);
+    assert!(24 % 5 == 4);
     println!("Success!");
+
+    // short circuiting boolean logic
+    assert!(true && false == false);
+    assert!(true || false == true);
+    assert!(!true == false);
+
+    // bitwise opns
+    println!("0011 AND 0101 is {:04b}", 0b0011u32 & 0b0101);
+    println!("0011 OR 0101 is {:04b}", 0b0011u32 | 0b0101);
+    println!("0011 XOR 0101 is {:04b}", 0b0011u32 ^ 0b0101);
+    println!("1 << 5 is {}", 1u32 << 5);
+    println!("0x80 >> 2 is 0x{:x}", 0x80u32 >> 2);
 }
+// Learnt about basic type operations and validated above
