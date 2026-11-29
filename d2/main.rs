@@ -23,13 +23,28 @@
 
 //-----------Figuring out precisions in operations---------------------
 
+// fn main() {
+//     // assert!(0.1+0.2==0.3); This would fail since the default is 64 bit float
+//     // This would lead to there be a rounding error due to computation
+//     // Therefore we can reduce the precision and get this to pass with f32
+//     assert!(0.1_f32 + 0.2_f32 == 0.3_f32);
+//     // This can also be done using the typcasting syntax of "as"
+//     // assert!(0.1 as f32 + 0.2 as f32 == 0.3 as f32);
+//     // The above would also work as it is a valid method of typecasting;
+//     println!("Success!");
+// }
+//----------- Looping and creating an output through addition opns ---------
+
 fn main() {
-    // assert!(0.1+0.2==0.3); This would fail since the default is 64 bit float
-    // This would lead to there be a rounding error due to computation
-    // Therefore we can reduce the precision and get this to pass with f32
-    assert!(0.1_f32 + 0.2_f32 == 0.3_f32);
-    // This can also be done using the typcasting syntax of "as"
-    // assert!(0.1 as f32 + 0.2 as f32 == 0.3 as f32);
-    // The above would also work as it is a valid method of typecasting;
-    println!("Success!");
+    let mut sum = 0;
+    // GOAL: Make sure that the assert works
+    for i in -3..2 {
+        sum += i;
+    }
+    println!("The sum is {}", sum);
+    assert!(sum == -5);
+    // GOAL: Print numbers from 97->122
+    for c in 97..123 {
+        println!("{}", c);
+    }
 }
