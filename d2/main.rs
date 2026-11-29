@@ -28,5 +28,8 @@ fn main() {
     // This would lead to there be a rounding error due to computation
     // Therefore we can reduce the precision and get this to pass with f32
     assert!(0.1_f32 + 0.2_f32 == 0.3_f32);
+    // This can also be done using the typcasting syntax of "as"
+    // assert!(0.1 as f32 + 0.2 as f32 == 0.3 as f32);
+    // The above would also work as it is a valid method of typecasting;
     println!("Success!");
 }
