@@ -35,16 +35,35 @@
 // }
 //----------- Looping and creating an output through addition opns ---------
 
+// fn main() {
+//     let mut sum = 0;
+//     // GOAL: Make sure that the assert works
+//     for i in -3..2 {
+//         sum += i;
+//     }
+//     println!("The sum is {}", sum);
+//     assert!(sum == -5);
+//     // GOAL: Print numbers from 97->122
+//     for c in 'a'..'{' {
+//         println!("{}", c as i32);
+//     }
+// }
+// Learnt: that traversal of characters in ASCII works normally here
+use std::ops::{Range, RangeInclusive};
+
 fn main() {
-    let mut sum = 0;
-    // GOAL: Make sure that the assert works
-    for i in -3..2 {
-        sum += i;
-    }
-    println!("The sum is {}", sum);
-    assert!(sum == -5);
-    // GOAL: Print numbers from 97->122
-    for c in 'a'..'{' {
-        println!("{}", c as i32);
-    }
+    assert_eq!((1..5), Range { start: 1, end: 5 });
+    assert_eq!((1..=5), RangeInclusive::new(1, 5));
+    //In Rust (1..5) is just syntactic sugar what really happens is that a
+    // struct called Range gets created along which iteration happens;
+    // Similarly for (1..=5) which is inclusive iteration a struct called
+    // RangeInclusive is created;
+
+    /*
+     * At this point of the exercise this is introduced to let us know
+     * that there is syntactic sugar involved in this programming
+     * We have yet to learn more about functions, classes, enums and structs;
+     */
+
+    println!("Success!");
 }
